@@ -206,3 +206,13 @@ main{padding:8px 16px 0}
 /* sandwich layer pop-in */
 .pop{animation:popin .26s cubic-bezier(.2,.8,.3,1)}
 @keyframes popin{from{transform:translateY(-10px);opacity:.15}to{transform:none;opacity:1}}
+
+/* desktop: keep the phone column, do not stretch the scene */
+@media (min-width:560px){
+  html{background:#0B0908}
+  body{max-width:480px;margin:0 auto;box-shadow:0 0 0 1px var(--line)}
+  .bottombar{max-width:480px;margin:0 auto}
+  .sheet{max-width:480px;margin:0 auto}
+  .stage{max-height:340px}
+  .scene{max-height:340px}
+}
