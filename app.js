@@ -559,3 +559,151 @@ async function boot() {
 }
 
 boot();
+
+/* ------------------------------------------------------------ drag to build */
+(function dragToBuild() {
+  const HOLD = 180, MOVE = 9;
+  let press = null, drag = null, suppress = false;
+
+  const styleEl = document.createElement('style');
+  styleEl.textContent = [
+    '.ing{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}',
+    '.dragghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;margin:0;transition:none!important;box-shadow:0 18px 34px -12px rgba(0,0,0,.65);border-color:var(--red2);background:#3A211D}',
+    '.dragghost u{color:#FFD79A}',
+    'body.dragging .stage{outline:2px dashed rgba(192,57,43,.8);outline-offset:4px}',
+    'body.over .stage{outline-style:solid;outline-width:3px}',
+    '.drophint{color:var(--muted);font-size:12.5px;margin:2px 2px 8px;display:flex;gap:6px;align-items:center}',
+    '.drophint::before{content:"↕";font-size:14px;color:var(--gold)}'
+  ].join('');
+  document.head.appendChild(styleEl);
+
+  const stageEl = () => document.querySelector('.stage');
+
+  function addHint() {
+    const box = document.querySelector('#groups');
+    if (!box || document.querySelector('.drophint')) return;
+    const p = document.createElement('p');
+    p.className = 'drophint';
+    p.textContent = 'اسحب المكوّن لفوق على الساندوتش، أو دوس عليه';
+    box.parentNode.insertBefore(p, box);
+  }
+
+  function overStage(x, y) {
+    const s = stageEl();
+    if (!s) return false;
+    const r = s.getBoundingClientRect();
+    return x > r.left - 20 && x < r.right + 20 && y > r.top - 50 && y < r.bottom + 50;
+  }
+
+  function move(x, y) {
+    if (!drag) return;
+    drag.ghost.style.left = (x - drag.ox) + 'px';
+    drag.ghost.style.top = (y - drag.oy) + 'px';
+    drag.ghost.style.transform = 'scale(1.03) rotate(-2.5deg)';
+    document.body.classList.toggle('over', overStage(x, y));
+  }
+
+  function begin(x, y) {
+    if (!press) return;
+    const btn = press.btn;
+    const r = btn.getBoundingClientRect();
+    const g = btn.cloneNode(true);
+    g.classList.add('dragghost');
+    g.style.width = r.width + 'px';
+    g.style.height = r.height + 'px';
+    g.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(g);
+    drag = { btn, gid: btn.dataset.g, iid: btn.dataset.i, ox: x - r.left, oy: y - r.top, ghost: g };
+    document.body.classList.add('dragging');
+    btn.style.opacity = '.35';
+    move(x, y);
+    const s = stageEl();
+    if (s) {
+      const sr = s.getBoundingClientRect();
+      if (sr.bottom < 80 || sr.top > window.innerHeight - 140) s.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  }
+
+  function dropIng(gid, iid) {
+    const g = state.menu && state.menu.build.find((x) => x.id === gid);
+    if (!g) return;
+    if (g.multi) {
+      const cur = state.sel[gid] || [];
+      if (!cur.includes(iid)) cur.push(iid);
+      state.sel[gid] = cur;
+    } else {
+      state.sel[gid] = iid;
+    }
+    renderGroups();
+    paintStage();
+  }
+
+  function finish(x, y) {
+    if (!drag) return;
+    const d = drag;
+    const over = overStage(x, y);
+    drag = null;
+    document.body.classList.remove('dragging');
+    document.body.classList.remove('over');
+    d.btn.style.opacity = '';
+    d.ghost.style.transition = 'transform .18s ease, opacity .18s ease';
+    d.ghost.style.opacity = '0';
+    if (over) dropIng(d.gid, d.iid);
+    setTimeout(() => d.ghost.remove(), 220);
+    suppress = true;
+    setTimeout(() => { suppress = false; }, 420);
+  }
+
+  function clearPress() {
+    if (press && press.timer) clearTimeout(press.timer);
+    press = null;
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest ? e.target.closest('.ing') : null;
+    if (!btn) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    clearPress();
+    press = { btn, x: e.clientX, y: e.clientY };
+    press.timer = setTimeout(() => { if (press && !drag) begin(press.x, press.y); }, HOLD);
+  }, { passive: true });
+
+  document.addEventListener('pointermove', (e) => {
+    if (drag) {
+      move(e.clientX, e.clientY);
+      if (e.clientY < 90) window.scrollBy(0, -18);
+      else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 18);
+      return;
+    }
+    if (!press) return;
+    const dx = e.clientX - press.x, dy = e.clientY - press.y;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d > MOVE) {
+      if (Math.abs(dx) > Math.abs(dy) + 4) begin(e.clientX, e.clientY);
+      else if (d > 16) clearPress();
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerup', (e) => {
+    if (drag) { finish(e.clientX, e.clientY); clearPress(); return; }
+    clearPress();
+  }, { passive: true });
+
+  document.addEventListener('pointercancel', () => {
+    if (drag) finish(-999, -999);
+    clearPress();
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { passive: false });
+
+  document.addEventListener('click', (e) => {
+    if (!suppress) return;
+    suppress = false;
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
+
+  const t = setInterval(() => { if (document.querySelector('#groups')) { addHint(); clearInterval(t); } }, 400);
+  setTimeout(addHint, 1500);
+})();
