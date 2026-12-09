@@ -94,6 +94,11 @@ const MENU = {
       ]
     }
   ],
+  combos: [
+    { id: 'c_sheikh', name: 'الشيخ + بطاطس + كولا', desc: 'ساندوتش الشيخ مع بطاطس وكولا', price: 135, was: 150, items: ['r_sheikh', 'r_fries', 'r_cola'] },
+    { id: 'c_crispy', name: 'كرسبي + بطاطس + مياه', desc: 'كرسبي شيخ مع بطاطس ومياه', price: 125, was: 140, items: ['r_crispy', 'r_fries', 'r_water'] },
+    { id: 'c_falahy', name: 'فلاحي + بطاطس', desc: 'فلاحي مع بطاطس', price: 80, was: 90, items: ['r_falahy', 'r_fries'] }
+  ],
   ready: [
     { id: 'r_sheikh', name: 'ساندوتش الشيخ', price: 95, desc: 'لحمة برجر، شيدر، خس، طماطم، صوص الشيخ', badge: 'الأكثر طلبًا', layers: ['bun', 'patty', 'cheeseCheddar', 'lettuce', 'tomato', 'sauceSheikh', 'bunTop'] },
     { id: 'r_crispy', name: 'كرسبي شيخ', price: 85, desc: 'فراخ كرسبي، مخلل، مايونيز، خس', layers: ['bun', 'crispy', 'pickle', 'lettuce', 'sauceMayo', 'bunTop'] },
@@ -387,6 +392,11 @@ const server = http.createServer(async (req, res) => {
           if (r.error) return json(res, 400, { error: r.error });
           items.push({ kind: 'build', label: 'ساندوتش: ' + r.parts.join(' + '), layers: r.layers, qty, price: r.price });
           subtotal += r.price * qty;
+        } else if (it && it.kind === 'combo') {
+          const c = MENU.combos.find((x) => x.id === it.id);
+          if (!c) return json(res, 400, { error: 'عرض مش موجود' });
+          items.push({ kind: 'combo', id: c.id, label: c.name, qty, price: c.price });
+          subtotal += c.price * qty;
         } else if (it && it.kind === 'ready') {
           const m = MENU.ready.find((x) => x.id === it.id);
           if (!m) return json(res, 400, { error: 'صنف مش موجود' });
