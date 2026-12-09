@@ -69,7 +69,7 @@ function stackSVG(keys, opt) {
   for (let i = 0; i < list.length; i++) {
     const y = base - i * step;
     const fn = ART[list[i]] || ART.sauceSheikh;
-    const hi = o.hi === i ? ' class="pop"' : '';
+    const hi = o.hi === i ? ' class="drop"' : '';
     out += `<g${hi}>${fn(y)}</g>`;
   }
   return out;
@@ -133,13 +133,65 @@ function buildLabel() {
 }
 
 let lastLayerKey = '';
+let shownPrice = 0;
+let tickRaf = 0;
+function tickPrice(to) {
+  const el = $('#livePrice');
+  const from = shownPrice;
+  if (from === to) { el.textContent = to; return; }
+  shownPrice = to;
+  if (tickRaf) cancelAnimationFrame(tickRaf);
+  const t0 = performance.now();
+  const dur = 320;
+  el.classList.remove('ticking');
+  void el.offsetWidth;
+  el.classList.add('ticking');
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(from + (to - from) * eased);
+    if (k < 1) tickRaf = requestAnimationFrame(step);
+    else { el.textContent = to; tickRaf = 0; }
+  };
+  tickRaf = requestAnimationFrame(step);
+}
+function pulsePrice(delta) {
+  const pill = document.querySelector('.pricepill');
+  if (!pill) return;
+  pill.classList.remove('bump');
+  void pill.offsetWidth;
+  pill.classList.add('bump');
+  if (delta > 0) {
+    const chip = document.createElement('span');
+    chip.className = 'delta';
+    chip.textContent = '+' + delta;
+    pill.appendChild(chip);
+    setTimeout(() => chip.remove(), 800);
+  }
+}
 function paintStage() {
   const layers = buildLayers();
   const key = layers.join(',');
   const count = layers.length + 2;
-  $('#stack').innerHTML = stackSVG(layers, { hi: key !== lastLayerKey ? count - 2 : -1 });
+  const stack = $('#stack');
+  const step = Math.min(13, 96 / Math.max(1, count - 1));
+  const added = key !== lastLayerKey && key.length > lastLayerKey.length;
+  stack.innerHTML = stackSVG(layers, { hi: added ? count - 2 : -1 });
+  if (added) {
+    stack.style.setProperty('--settle', step + 'px');
+    stack.classList.remove('settle');
+    void stack.getBoundingClientRect();
+    stack.classList.add('settle');
+    const stage = document.querySelector('.stage');
+    stage.classList.remove('hit');
+    void stage.offsetWidth;
+    stage.classList.add('hit');
+  }
   lastLayerKey = key;
-  $('#livePrice').textContent = buildPrice();
+  const price = buildPrice();
+  const prev = shownPrice;
+  tickPrice(price);
+  if (added && price > prev) pulsePrice(price - prev);
   $('#buildTotal').textContent = money(buildPrice());
   const hasProtein = Boolean(state.sel.protein);
   const hint = !state.sel.bread ? 'ابدأ بالعيش' : (!hasProtein ? 'اختار الحشو' : (layers.length < 3 ? 'زوّد جبنة وخضار' : 'شكله جامد'));
@@ -147,21 +199,25 @@ function paintStage() {
   $('#addBuild').disabled = !(state.sel.bread && hasProtein);
 }
 
+let groupsPainted = 0;
 function renderGroups() {
   const box = $('#groups');
   box.innerHTML = '';
+  const stagger = groupsPainted < 1;
   for (const g of state.menu.build) {
     const sec = el(`<div class="grp"><div class="grphead"><h3>${g.title}</h3><span>${g.hint || ''}</span></div><div class="row"></div></div>`);
     const row = sec.querySelector('.row');
-    for (const it of g.items) {
+    g.items.forEach((it, idx) => {
       const on = g.multi ? (state.sel[g.id] || []).includes(it.id) : state.sel[g.id] === it.id;
-      const b = el(`<button class="ing${on ? ' on' : ''}" data-g="${g.id}" data-i="${it.id}">
+      const b = el(`<button class="ing${on ? ' on' : ''}" data-g="${g.id}" data-i="${it.id}" style="--i:${idx}">
         <span><b>${it.name}</b>${it.note ? `<small>${it.note}</small>` : ''}</span>
         <u>${it.price === 0 ? 'مجانًا' : '+' + it.price}</u></button>`);
+      if (stagger) b.classList.add('in');
       row.appendChild(b);
-    }
+    });
     box.appendChild(sec);
   }
+  groupsPainted += 1;
 }
 
 function toggleIng(gid, iid) {
@@ -209,11 +265,18 @@ function cartTotals() {
 function saveCart() { try { localStorage.setItem('es_cart', JSON.stringify(state.cart)); } catch (e) {} }
 function loadCart() { try { const c = JSON.parse(localStorage.getItem('es_cart') || '[]'); if (Array.isArray(c)) state.cart = c; } catch (e) {} }
 
+let lastBadge = 0;
 function paintCart() {
   const { count } = cartTotals();
   const badge = $('#cartCount');
   badge.textContent = count;
   badge.hidden = count === 0;
+  if (count !== lastBadge) {
+    badge.classList.remove('pop');
+    void badge.offsetWidth;
+    badge.classList.add('pop');
+    lastBadge = count;
+  }
   const box = $('#cartItems');
   if (!state.cart.length) {
     box.innerHTML = '<p class="empty">السلة فاضية لسه</p>';
