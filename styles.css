@@ -254,3 +254,23 @@ main{padding:8px 16px 0}
   .stage{max-height:340px}
   .scene{max-height:340px}
 }
+
+
+/* better together combos */
+.combowrap{margin:6px 0 18px}
+.combos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.combos::-webkit-scrollbar{display:none}
+.combo{
+  scroll-snap-align:start;flex:0 0 190px;text-align:start;background:linear-gradient(160deg,#2A1F1B,#1C1715);
+  border:1px solid #3A2C26;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px;
+  transition:transform .14s ease,border-color .14s ease;
+}
+.combo:active{transform:scale(.975)}
+.combo .cthumbs{display:flex;align-items:flex-end;gap:2px;height:56px;margin-bottom:4px}
+.combo .cthumbs svg{height:52px;width:auto;flex:0 0 auto}
+.combo b{font-size:14px;font-weight:800;line-height:1.3}
+.combo small{color:var(--muted);font-size:11.5px;line-height:1.3;min-height:26px}
+.combo .cprice{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.combo .cprice b{font-size:16px;color:var(--gold)}
+.combo .cprice s{color:#8A7A6A;font-size:12px}
+.combo .cprice i{font-style:normal;font-size:10.5px;font-weight:700;color:#0F2A16;background:#7ED98B;border-radius:999px;padding:1px 7px;margin-inline-start:auto}
