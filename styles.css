@@ -139,9 +139,7 @@ main{padding:8px 16px 0}
 .sheet{
   width:100%;max-height:90vh;overflow:auto;background:#17130F;border-radius:22px 22px 0 0;
   padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
-  animation:up .22s ease-out;
 }
-@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
 .sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .sheethead h2{font-size:18px;font-weight:800}
 .x{font-size:26px;line-height:1;color:var(--muted);width:36px;height:36px;border-radius:10px}
@@ -203,9 +201,49 @@ main{padding:8px 16px 0}
   padding:calc(8px + env(safe-area-inset-top)) 12px 8px;font-size:13px;
 }
 
-/* sandwich layer pop-in */
-.pop{animation:popin .26s cubic-bezier(.2,.8,.3,1)}
-@keyframes popin{from{transform:translateY(-10px);opacity:.15}to{transform:none;opacity:1}}
+/* ---------- motion ---------- */
+/* a picked ingredient falls with weight and settles */
+.drop{animation:dropin .5s cubic-bezier(.33,.02,.5,1) both;transform-origin:center}
+@keyframes dropin{
+  0%{transform:translateY(-118px) scale(.97);opacity:0}
+  18%{opacity:1}
+  68%{transform:translateY(0) scaleY(.93) scaleX(1.02)}
+  80%{transform:translateY(-3px) scaleY(1.03) scaleX(.99)}
+  90%{transform:translateY(1px) scaleY(.99)}
+  100%{transform:none}
+}
+/* the stack compresses as the new layer lands */
+#stack.settle{animation:settle .34s cubic-bezier(.2,.85,.3,1)}
+@keyframes settle{0%{transform:translateY(var(--settle,13px))}70%{transform:translateY(-1px)}100%{transform:none}}
+/* the scene takes the hit, a hair */
+.stage.hit .scene{animation:cam .3s ease-out}
+@keyframes cam{0%{transform:translateY(2.5px) scale(1.004)}100%{transform:none}}
+/* price ticks and reacts */
+.pricepill span{display:inline-block;min-width:2.2ch;text-align:center}
+.pricepill span.ticking{animation:tickpulse .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes tickpulse{0%{transform:translateY(4px) scale(1.1);color:#FFD79A}100%{transform:none;color:var(--cream)}}
+.pricepill.bump{animation:bump .34s cubic-bezier(.2,.9,.3,1)}
+@keyframes bump{0%{transform:scale(1)}38%{transform:scale(1.07)}100%{transform:scale(1)}}
+.delta{
+  position:absolute;inset-inline-start:50%;top:calc(100% + 4px);transform:translateX(-50%);
+  background:var(--gold);color:#20180C;font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;
+  pointer-events:none;animation:delta .75s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes delta{0%{opacity:0;transform:translate(-50%,-6px) scale(.8)}22%{opacity:1;transform:translate(-50%,4px) scale(1)}100%{opacity:0;transform:translate(-50%,22px) scale(.96)}}
+/* picker cards ease in, and lift when picked */
+.ing.in{animation:cardin .42s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes cardin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ing.on{animation:chosen .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes chosen{0%{transform:scale(.97)}55%{transform:scale(1.025)}100%{transform:none}}
+/* cart badge pops */
+.badge.pop{animation:badge .34s cubic-bezier(.2,.9,.3,1)}
+@keyframes badge{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:none}}
+/* sheets spring up */
+@keyframes up{from{transform:translateY(26px);opacity:.55}to{transform:none;opacity:1}}
+.sheet{animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  .drop,.ing.in,.ing.on,.pricepill span.ticking,.pricepill.bump,.badge.pop,#stack.settle,.stage.hit .scene,.sheet,.delta{animation:none!important}
+}
 
 /* desktop: keep the phone column, do not stretch the scene */
 @media (min-width:560px){
