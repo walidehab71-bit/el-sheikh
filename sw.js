@@ -1,4 +1,4 @@
-const CACHE = 'el-sheikh-v5';
+const CACHE = 'el-sheikh-v6';
 const SHELL = ['/', '/styles.css', '/app.js'];
 
 self.addEventListener('install', (e) => {
