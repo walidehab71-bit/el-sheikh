@@ -58,64 +58,54 @@
           <radialGradient id="glow" cx=".5" cy=".45" r=".6">
             <stop offset="0" stop-color="#FFFDF5" stop-opacity=".95"/><stop offset="1" stop-color="#FFFDF5" stop-opacity="0"/>
           </radialGradient>
+          <filter id="soft" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="4.5"/></filter>
         </defs>
         <rect width="340" height="250" rx="20" fill="url(#bg)"/>
         <rect width="340" height="250" rx="20" fill="url(#glow)"/>
 
         <!-- branded box, back right -->
-        <g transform="translate(244,86) rotate(8) scale(.94)">
+        <g transform="translate(238,78) rotate(8) scale(.94)">
           <rect width="98" height="64" rx="7" fill="#F8E9C9" stroke="#DCC59B"/>
           <rect width="98" height="17" rx="7" fill="#C0392B"/>
           <rect y="10" width="98" height="7" fill="#C0392B"/>
-          <use href="#sheikh" x="33" y="22" width="15" height="15"/>
           <text x="57" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C0392B" letter-spacing="1" font-family="system-ui,sans-serif">EL SHEIKH</text>
           <text x="57" y="56" text-anchor="middle" font-size="6.2" fill="#A8845A" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
 
         <!-- branded ketchup -->
-        <g transform="translate(12,92) scale(.96)">
+        <g transform="translate(20,96) scale(.96)">
           <rect x="12" y="0" width="11" height="8" rx="2" fill="#8E2B1C"/>
           <path d="M8 8h19v7q10 5 10 19v50a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V34q0-14 10-19z" fill="#C0392B"/>
           <rect x="5" y="36" width="25" height="36" rx="3" fill="#FFF7E8"/>
-          <use href="#sheikh" x="11" y="38" width="13" height="13"/>
           <text transform="translate(17.5,64) rotate(-90)" text-anchor="middle" font-size="5.7" font-weight="800" fill="#C0392B" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
           <path d="M9 80h17" stroke="#8E2B1C" stroke-width="1.6" stroke-linecap="round"/>
         </g>
 
         <!-- branded mustard -->
-        <g transform="translate(54,104) scale(.92)">
+        <g transform="translate(62,108) scale(.92)">
           <rect x="11" y="0" width="10" height="8" rx="2" fill="#8A6A1F"/>
           <path d="M7 8h18v7q9 5 9 19v43a6 6 0 0 1-6 6H4a6 6 0 0 1-6-6V34q0-14 9-19z" fill="#E8B04B"/>
           <rect x="4" y="34" width="24" height="34" rx="3" fill="#FFF7E8"/>
           <text transform="translate(16,51) rotate(-90)" text-anchor="middle" font-size="5.4" font-weight="800" fill="#8A6A1F" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
         </g>
 
-        <!-- branded paper under the sandwich -->
-        <g transform="translate(170,201) rotate(-1.5)">
-          <rect x="-88" y="-17" width="176" height="34" rx="9" fill="#FFFBF0" stroke="#E7D6B3"/>
-          <text x="-56" y="-4" font-size="4.6" fill="#C0392B" opacity=".5" letter-spacing=".4" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="-56" y="6" font-size="4.6" fill="#C0392B" opacity=".5" letter-spacing=".4" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="6" y="-4" font-size="4.6" fill="#C0392B" opacity=".5" letter-spacing=".4" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="6" y="6" font-size="4.6" fill="#C0392B" opacity=".5" letter-spacing=".4" font-family="system-ui,sans-serif">EL SHEIKH</text>
-        </g>
-
+        <!-- contact shadow -->
+        <ellipse cx="170" cy="210" rx="76" ry="10" fill="#8A5A16" opacity=".18" filter="url(#soft)"/>
         <!-- live sandwich -->
-        <g id="stack"></g>
+        <g id="stack" transform="translate(170 166) scale(1.13) translate(-170 -178)"></g>
 
         <!-- branded cup, front right -->
-        <g transform="translate(274,156)">
+        <g transform="translate(268,150)">
           <path d="M3 0h42l-6 60h-30z" fill="#FFFBF0" stroke="#E7D6B3"/>
           <rect x="1" y="-2" width="46" height="9" rx="3.5" fill="#C0392B"/>
-          <use href="#sheikh" x="16" y="12" width="16" height="16"/>
           <text x="24" y="38" text-anchor="middle" font-size="6.2" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
           <text x="24" y="46" text-anchor="middle" font-size="4.6" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
 
         <!-- branded napkin, front left -->
-        <g transform="translate(6,208) rotate(-8) scale(.94)">
+        <g transform="translate(14,204) rotate(-8) scale(.94)">
           <rect width="64" height="40" rx="5" fill="#FFFDF7" stroke="#E7D6B3"/>
           <rect x="5" y="5" width="54" height="30" rx="3" fill="none" stroke="#C0392B" stroke-width="1"/>
-          <use href="#sheikh" x="24" y="7" width="16" height="16"/>
           <text x="32" y="32" text-anchor="middle" font-size="7" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
           <text x="32" y="39" text-anchor="middle" font-size="4.4" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
