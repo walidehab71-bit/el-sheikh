@@ -257,6 +257,26 @@ function renderMenu() {
   }
 }
 
+/* ------------------------------------------------------------ combos */
+function renderCombos() {
+  const box = $('#combos');
+  if (!box || !state.menu.combos) return;
+  box.innerHTML = '';
+  for (const c of state.menu.combos) {
+    const save = c.was - c.price;
+    const node = el(`<button class="combo" data-combo="${c.id}">
+      <span class="cthumbs">${(c.items || []).slice(0, 3).map((id) => {
+        const it = state.menu.ready.find((x) => x.id === id);
+        return it && it.layers && it.layers.length ? `<svg viewBox="82 96 176 126">${stackSVG(it.layers, {})}</svg>` : (SIDE_ART[id] || '');
+      }).join('')}</span>
+      <b>${c.name}</b>
+      <small>${c.desc}</small>
+      <span class="cprice"><b>${c.price}</b><s>${c.was}</s><i>وفّر ${save}</i></span>
+    </button>`);
+    box.appendChild(node);
+  }
+}
+
 /* ------------------------------------------------------------ cart */
 function cartTotals() {
   const subtotal = state.cart.reduce((s, l) => s + l.price * l.qty, 0);
@@ -326,7 +346,7 @@ async function submitOrder() {
     phone: $('#fPhone').value.trim(),
     address: $('#fAddr').value.trim(),
     notes: $('#fNotes').value.trim(),
-    items: state.cart.map((l) => l.kind === 'build' ? { kind: 'build', qty: l.qty, sel: l.sel } : { kind: 'ready', id: l.id, qty: l.qty })
+    items: state.cart.map((l) => l.kind === 'build' ? { kind: 'build', qty: l.qty, sel: l.sel } : { kind: l.kind === 'combo' ? 'combo' : 'ready', id: l.id, qty: l.qty })
   };
   if (payload.name.length < 2) { err.textContent = 'اكتب اسمك'; err.hidden = false; return; }
   if (!/^\+?\d{8,15}$/.test(payload.phone.replace(/[^\d+]/g, ''))) { err.textContent = 'رقم الموبايل مش صح'; err.hidden = false; return; }
@@ -411,6 +431,17 @@ function bind() {
   $('#groups').addEventListener('click', (e) => {
     const b = e.target.closest('.ing');
     if (b) toggleIng(b.dataset.g, b.dataset.i);
+  });
+  $('#combos').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-combo]');
+    if (!b) return;
+    const c = state.menu.combos.find((x) => x.id === b.dataset.combo);
+    if (!c) return;
+    const same = state.cart.find((l) => l.kind === 'combo' && l.id === c.id);
+    if (same) same.qty += 1;
+    else state.cart.push({ kind: 'combo', id: c.id, label: c.name, price: c.price, qty: 1 });
+    paintCart();
+    openSheet('cartSheet');
   });
   $('#menuList').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ready]');
@@ -515,6 +546,7 @@ async function boot() {
     state.sel.bread = state.menu.build.find((g) => g.id === 'bread').items[0].id;
     renderGroups();
     renderMenu();
+    renderCombos();
     paintStage();
     showOffline(false);
   } catch (e) {
