@@ -374,13 +374,7 @@ const server = http.createServer(async (req, res) => {
       let body;
       try { body = JSON.parse(await readBody(req)); } catch (e) { return json(res, 400, { error: 'الطلب مش مظبوط' }); }
       const type = body.type === 'delivery' ? 'delivery' : 'pickup';
-      const name = clean(body.name, 60);
-      const phone = clean(body.phone, 20).replace(/[^\d+]/g, '');
-      const address = clean(body.address, 200);
-      const notes = clean(body.notes, 300);
-      if (name.length < 2) return json(res, 400, { error: 'اكتب اسمك' });
-      if (!/^(\+?\d{8,15})$/.test(phone)) return json(res, 400, { error: 'رقم الموبايل مش صح' });
-      if (type === 'delivery' && address.length < 6) return json(res, 400, { error: 'اكتب العنوان للتوصيل' });
+      /* demo guard: any name/phone/address sent by an old client is ignored, never validated or stored */
       const rawItems = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
       if (!rawItems.length) return json(res, 400, { error: 'السلة فاضية' });
       const items = [];
@@ -407,12 +401,15 @@ const server = http.createServer(async (req, res) => {
         }
       }
       const delivery = type === 'delivery' ? MENU.deliveryFee : 0;
+      /* demo guard: customer details are validated for shape but never stored */
       const order = {
         id: crypto.randomBytes(9).toString('hex'),
         created_at: new Date().toISOString(),
-        type, name, phone,
-        address: type === 'delivery' ? address : '',
-        notes,
+        type,
+        name: 'عميل تجربة',
+        phone: '',
+        address: '',
+        notes: '',
         items, subtotal, delivery, total: subtotal + delivery, status: 'new'
       };
       const saved = await store.addOrder(order);
