@@ -1,0 +1,16 @@
+{
+  "name": "el-sheikh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EL SHEIKH restaurant ordering site with a build-your-own sandwich builder",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.11.5"
+  }
+}
