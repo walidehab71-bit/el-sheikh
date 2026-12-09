@@ -11,14 +11,29 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="sheikh" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="31" fill="#C0392B"/>
+    <circle cx="32" cy="32" r="27.8" fill="none" stroke="#F7E8CC" stroke-width="1.2" opacity=".85"/>
+    <path d="M19 20.5c0-7.5 5.8-13.5 13-13.5s13 6 13 13.5z" fill="#F7E8CC"/>
+    <path d="M17.6 20.2h28.8c.8 0 1.4.6 1.4 1.4v1.6c0 .8-.6 1.4-1.4 1.4H17.6c-.8 0-1.4-.6-1.4-1.4v-1.6c0-.8.6-1.4 1.4-1.4z" fill="#E8B04B"/>
+    <circle cx="32" cy="13.2" r="2.3" fill="#E8B04B"/>
+    <path d="M23.4 25.2h17.2v8.6c0 4.9-3.9 8.2-8.6 8.2s-8.6-3.3-8.6-8.2z" fill="#F7E8CC"/>
+    <circle cx="27.8" cy="30.4" r="1.35" fill="#3B2A1E"/>
+    <circle cx="36.2" cy="30.4" r="1.35" fill="#3B2A1E"/>
+    <path d="M26.2 34c2.1-1.9 3.9-1.9 5.8 0 1.9-1.9 3.7-1.9 5.8 0-1.6 2.2-3.7 3.1-5.8 3.1s-4.2-.9-5.8-3.1z" fill="#3B2A1E"/>
+    <path d="M14 46.6c0-4.3 8.1-7.4 18-7.4s18 3.1 18 7.4z" fill="#F7E8CC"/>
+    <path d="M13.2 46.4h37.6c.9 0 1.5.7 1.5 1.5s-.6 1.5-1.5 1.5H13.2c-.9 0-1.5-.7-1.5-1.5s.6-1.5 1.5-1.5z" fill="#3B2A1E"/>
+    <path d="M14 50.6h36c0 3.6-3.4 5.8-7.8 5.8H21.8c-4.4 0-7.8-2.2-7.8-5.8z" fill="#F7E8CC"/>
+    <circle cx="24" cy="43.4" r="1" fill="#F7E8CC" opacity=".9"/>
+    <circle cx="32" cy="42.6" r="1" fill="#F7E8CC" opacity=".9"/>
+    <circle cx="40" cy="43.4" r="1" fill="#F7E8CC" opacity=".9"/>
+  </symbol>
+</defs></svg>
+
 <header class="topbar">
   <div class="brand" id="brandMark">
-    <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
-      <path d="M22 2l18 7v14c0 11-8 17-18 19C12 40 4 34 4 23V9z" fill="#C0392B"/>
-      <path d="M22 5.5l14.5 5.6v11.9c0 9-6.4 14-14.5 15.8C13.9 37 7.5 32 7.5 23V11.1z" fill="none" stroke="#F7E8CC" stroke-width="1.2" opacity=".85"/>
-      <text x="22" y="20" text-anchor="middle" font-size="9" font-weight="800" fill="#F7E8CC" font-family="system-ui,sans-serif">EL</text>
-      <text x="22" y="29.5" text-anchor="middle" font-size="6.4" font-weight="800" fill="#F7E8CC" font-family="system-ui,sans-serif" letter-spacing=".2">SHEIKH</text>
-    </svg>
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sheikh"/></svg>
     <span class="brandtxt"><b>EL SHEIKH</b><i>الشيخ</i></span>
   </div>
   <button class="cartbtn" id="cartBtn" aria-label="السلة">
@@ -52,8 +67,9 @@
           <rect width="98" height="64" rx="7" fill="#F8E9C9" stroke="#DCC59B"/>
           <rect width="98" height="17" rx="7" fill="#C0392B"/>
           <rect y="10" width="98" height="7" fill="#C0392B"/>
-          <text x="49" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C0392B" letter-spacing="1.1" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="49" y="57" text-anchor="middle" font-size="6.4" fill="#A8845A" font-family="system-ui,sans-serif">الشيخ</text>
+          <use href="#sheikh" x="33" y="22" width="15" height="15"/>
+          <text x="57" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C0392B" letter-spacing="1" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <text x="57" y="56" text-anchor="middle" font-size="6.2" fill="#A8845A" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
 
         <!-- branded ketchup -->
@@ -61,7 +77,8 @@
           <rect x="12" y="0" width="11" height="8" rx="2" fill="#8E2B1C"/>
           <path d="M8 8h19v7q10 5 10 19v50a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V34q0-14 10-19z" fill="#C0392B"/>
           <rect x="5" y="36" width="25" height="36" rx="3" fill="#FFF7E8"/>
-          <text transform="translate(17.5,54) rotate(-90)" text-anchor="middle" font-size="5.7" font-weight="800" fill="#C0392B" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <use href="#sheikh" x="11" y="38" width="13" height="13"/>
+          <text transform="translate(17.5,64) rotate(-90)" text-anchor="middle" font-size="5.7" font-weight="800" fill="#C0392B" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
           <path d="M9 80h17" stroke="#8E2B1C" stroke-width="1.6" stroke-linecap="round"/>
         </g>
 
@@ -89,16 +106,18 @@
         <g transform="translate(274,156)">
           <path d="M3 0h42l-6 60h-30z" fill="#FFFBF0" stroke="#E7D6B3"/>
           <rect x="1" y="-2" width="46" height="9" rx="3.5" fill="#C0392B"/>
-          <text x="24" y="32" text-anchor="middle" font-size="6.6" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="24" y="41" text-anchor="middle" font-size="4.8" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
+          <use href="#sheikh" x="16" y="12" width="16" height="16"/>
+          <text x="24" y="38" text-anchor="middle" font-size="6.2" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <text x="24" y="46" text-anchor="middle" font-size="4.6" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
 
         <!-- branded napkin, front left -->
         <g transform="translate(6,208) rotate(-8) scale(.94)">
           <rect width="64" height="40" rx="5" fill="#FFFDF7" stroke="#E7D6B3"/>
           <rect x="5" y="5" width="54" height="30" rx="3" fill="none" stroke="#C0392B" stroke-width="1"/>
-          <text x="32" y="21" text-anchor="middle" font-size="7.4" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="32" y="30" text-anchor="middle" font-size="4.8" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
+          <use href="#sheikh" x="24" y="7" width="16" height="16"/>
+          <text x="32" y="32" text-anchor="middle" font-size="7" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <text x="32" y="39" text-anchor="middle" font-size="4.4" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
       </svg>
       <div class="pricepill"><span id="livePrice">0</span><i>ج.م</i></div>
