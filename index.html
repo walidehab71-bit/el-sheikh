@@ -151,19 +151,19 @@
 <!-- checkout sheet -->
 <div class="sheetwrap" id="checkSheet" hidden>
   <div class="sheet">
-    <div class="sheethead"><h2>بيانات الطلب</h2><button class="x" data-close="checkSheet" aria-label="قفل">×</button></div>
+    <div class="sheethead"><h2>طلب تجربة</h2><button class="x" data-close="checkSheet" aria-label="قفل">×</button></div>
     <div class="seg" id="typeSeg">
       <button class="on" data-type="delivery">توصيل</button>
       <button data-type="pickup">استلام من الفرع</button>
     </div>
-    <label class="fld"><span>الاسم</span><input id="fName" type="text" autocomplete="name" maxlength="60" placeholder="اسمك"></label>
-    <label class="fld"><span>الموبايل</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx"></label>
-    <label class="fld" id="addrFld"><span>العنوان</span><input id="fAddr" type="text" autocomplete="street-address" maxlength="200" placeholder="الشارع، رقم العمارة، الدور"></label>
-    <label class="fld"><span>ملاحظات (اختياري)</span><input id="fNotes" type="text" maxlength="300" placeholder="بدون بصل، شطة زيادة…"></label>
+    <div class="demoNote">
+      <b>ده طلب تجربة — مش طلب حقيقي</b>
+      <span>مش بناخد اسمك ولا رقمك ولا عنوانك، ومفيش دفع أونلاين، والطلب مش هيوصل للمطعم ومحدش هيتصل بيك. المنيو والأسعار تجربة لحد ما المطعم يبعت منيوه الحقيقي.</span>
+    </div>
     <div class="rowline"><span>التوصيل</span><b id="delFee">15 ج.م</b></div>
     <div class="rowline big"><span>الإجمالي</span><b id="checkTotal">0 ج.م</b></div>
     <p class="err" id="checkErr" hidden></p>
-    <button class="primary wide" id="submitOrder">أكّد الطلب</button>
+    <button class="primary wide" id="submitOrder">اعمل طلب تجربة</button>
   </div>
 </div>
 
@@ -171,9 +171,10 @@
 <div class="sheetwrap" id="doneSheet" hidden>
   <div class="sheet center">
     <div class="tick">✓</div>
-    <h2>وصل طلبك يا شيخ</h2>
+    <h2>تم تسجيل طلب تجربة</h2>
     <p class="orderno">طلب رقم <b id="doneNo">—</b></p>
-    <p class="muted" id="doneMsg">هنكلمك على الموبايل لما يبدأ التحضير.</p>
+    <p class="muted" id="doneMsg">ده طلب تجريبي — مش هيتبعت للمطعم ومحدش هيتصل بيك.</p>
+    <p class="demoLine">الاسم والموبايل والعنوان مش بيتسجّلوا في النسخة دي.</p>
     <button class="primary wide" id="doneOk">تمام</button>
   </div>
 </div>
