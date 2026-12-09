@@ -340,24 +340,17 @@ function paintCheckout() {
   $('#delFee').textContent = state.type === 'delivery' ? money(state.menu.deliveryFee) : '٠';
   const total = cartTotals().subtotal + (state.type === 'delivery' ? state.menu.deliveryFee : 0);
   $('#checkTotal').textContent = money(total);
-  $('#addrFld').style.display = state.type === 'delivery' ? '' : 'none';
 }
 
 async function submitOrder() {
   const btn = $('#submitOrder');
   const err = $('#checkErr');
   err.hidden = true;
+  /* demo guard: no name, phone, address or notes leave the phone */
   const payload = {
     type: state.type,
-    name: $('#fName').value.trim(),
-    phone: $('#fPhone').value.trim(),
-    address: $('#fAddr').value.trim(),
-    notes: $('#fNotes').value.trim(),
     items: state.cart.map((l) => l.kind === 'build' ? { kind: 'build', qty: l.qty, sel: l.sel } : { kind: l.kind === 'combo' ? 'combo' : 'ready', id: l.id, qty: l.qty })
   };
-  if (payload.name.length < 2) { err.textContent = 'اكتب اسمك'; err.hidden = false; return; }
-  if (!/^\+?\d{8,15}$/.test(payload.phone.replace(/[^\d+]/g, ''))) { err.textContent = 'رقم الموبايل مش صح'; err.hidden = false; return; }
-  if (payload.type === 'delivery' && payload.address.length < 6) { err.textContent = 'اكتب العنوان للتوصيل'; err.hidden = false; return; }
   btn.disabled = true; btn.textContent = 'بنبعت…';
   try {
     const r = await api('/api/order', { method: 'POST', body: JSON.stringify(payload) });
@@ -368,9 +361,9 @@ async function submitOrder() {
     }
     showOffline(false);
     $('#doneNo').textContent = '#' + r.body.order_no;
-    $('#doneMsg').textContent = payload.type === 'delivery'
-      ? 'التوصيل ' + money(r.body.delivery) + ' — الإجمالي ' + money(r.body.total) + '. هنكلمك على ' + payload.phone + '.'
-      : 'الاستلام من الفرع — الإجمالي ' + money(r.body.total) + '. هنكلمك على ' + payload.phone + ' لما يجهز.';
+    $('#doneMsg').textContent = 'طلب تجريبي — الإجمالي ' + money(r.body.total) +
+      (r.body.delivery ? ' شامل توصيل ' + money(r.body.delivery) : ' استلام من الفرع') +
+      '. مش هيتبعت للمطعم ومحدش هيتصل بيك.';
     state.cart = [];
     paintCart();
     closeSheet('checkSheet');
@@ -380,7 +373,7 @@ async function submitOrder() {
     err.textContent = 'السيرفر مش بيرد. جرّب تاني.';
     err.hidden = false;
   } finally {
-    btn.disabled = false; btn.textContent = 'أكّد الطلب';
+    btn.disabled = false; btn.textContent = 'اعمل طلب تجربة';
   }
 }
 
