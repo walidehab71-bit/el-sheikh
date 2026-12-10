@@ -287,7 +287,7 @@ function priceSelection(sel) {
 
 /* ------------------------------------------------------------------ static */
 const staticCache = new Map();
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webp': 'image/webp' };
 function loadStatic(name) {
   if (staticCache.has(name)) return staticCache.get(name);
   const file = path.join(PUBLIC_DIR, name);
@@ -361,8 +361,8 @@ const server = http.createServer(async (req, res) => {
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
   try {
     if (p === '/' || p === '/index.html') return serveStatic(req, res, 'index.html', 'no-cache');
-    if (p === '/admin' || p === '/admin/') return serveStatic(req, res, 'index.html', 'no-cache');
-    if (p === '/styles.css' || p === '/app.js' || p === '/sw.js' || p === '/manifest.webmanifest') {
+    if (p === '/admin' || p === '/admin/') return serveStatic(req, res, 'admin.html', 'no-cache');
+    if (p === '/styles.css' || p === '/app.js' || p === '/admin.js' || p === '/sw.js' || p === '/manifest.webmanifest' || /^\/sheikh-(256|512)\.webp$/.test(p)) {
       return serveStatic(req, res, p.slice(1), p === '/sw.js' ? 'no-cache' : 'public, max-age=600');
     }
     if (p === '/healthz') return json(res, 200, { ok: true });
@@ -374,7 +374,13 @@ const server = http.createServer(async (req, res) => {
       let body;
       try { body = JSON.parse(await readBody(req)); } catch (e) { return json(res, 400, { error: 'الطلب مش مظبوط' }); }
       const type = body.type === 'delivery' ? 'delivery' : 'pickup';
-      /* demo guard: any name/phone/address sent by an old client is ignored, never validated or stored */
+      const name = clean(body.name, 60);
+      const phone = clean(body.phone, 24).replace(/[^\d+]/g, '');
+      const address = clean(body.address, 200);
+      const notes = clean(body.notes, 200);
+      if (name.length < 2) return json(res, 400, { error: 'اكتب اسمك' });
+      if (!/^\+?\d{8,15}$/.test(phone)) return json(res, 400, { error: 'رقم الموبايل مش مظبوط' });
+      if (type === 'delivery' && address.length < 5) return json(res, 400, { error: 'اكتب العنوان بالتفصيل' });
       const rawItems = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
       if (!rawItems.length) return json(res, 400, { error: 'السلة فاضية' });
       const items = [];
@@ -401,19 +407,21 @@ const server = http.createServer(async (req, res) => {
         }
       }
       const delivery = type === 'delivery' ? MENU.deliveryFee : 0;
-      /* demo guard: customer details are validated for shape but never stored */
       const order = {
         id: crypto.randomBytes(9).toString('hex'),
         created_at: new Date().toISOString(),
         type,
-        name: 'عميل تجربة',
-        phone: '',
-        address: '',
-        notes: '',
+        name,
+        phone,
+        address: type === 'delivery' ? address : '',
+        notes,
         items, subtotal, delivery, total: subtotal + delivery, status: 'new'
       };
       const saved = await store.addOrder(order);
-      return json(res, 201, { ok: true, order_no: saved.order_no, total: saved.total, delivery: saved.delivery, subtotal: saved.subtotal, type });
+      return json(res, 201, {
+        ok: true, order_no: saved.order_no, total: saved.total, delivery: saved.delivery,
+        subtotal: saved.subtotal, type, created_at: saved.created_at
+      });
     }
 
     if (p === '/api/auth') {

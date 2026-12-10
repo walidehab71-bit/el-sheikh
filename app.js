@@ -336,21 +336,37 @@ function addBuild() {
 function openSheet(id) { $('#' + id).hidden = false; document.body.style.overflow = 'hidden'; }
 function closeSheet(id) { $('#' + id).hidden = true; if (!$$('.sheetwrap').some((s) => !s.hidden)) document.body.style.overflow = ''; }
 
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 function paintCheckout() {
   $('#delFee').textContent = state.type === 'delivery' ? money(state.menu.deliveryFee) : '٠';
   const total = cartTotals().subtotal + (state.type === 'delivery' ? state.menu.deliveryFee : 0);
   $('#checkTotal').textContent = money(total);
+  $('#checkLines').innerHTML = state.cart.map((l) =>
+    `<div><span>${esc(l.qty)}× ${esc(l.label)}</span><span>${money(l.price * l.qty)}</span></div>`).join('');
+  $('#coAddrWrap').hidden = state.type !== 'delivery';
 }
 
 async function submitOrder() {
   const btn = $('#submitOrder');
   const err = $('#checkErr');
   err.hidden = true;
-  /* demo guard: no name, phone, address or notes leave the phone */
+  const name = $('#coName').value.trim();
+  const phone = $('#coPhone').value.replace(/[^\d+]/g, '');
+  const address = $('#coAddr').value.trim();
+  const notes = $('#coNotes').value.trim();
+  const fail = (msg) => { err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = 'أكد الطلب'; };
+  if (!state.cart.length) return fail('السلة فاضية');
+  if (name.length < 2) return fail('اكتب اسمك');
+  if (!/^\+?\d{8,15}$/.test(phone)) return fail('اكتب رقم موبايل مظبوط');
+  if (state.type === 'delivery' && address.length < 5) return fail('اكتب العنوان بالتفصيل');
   const payload = {
     type: state.type,
+    name, phone, address: state.type === 'delivery' ? address : '', notes,
     items: state.cart.map((l) => l.kind === 'build' ? { kind: 'build', qty: l.qty, sel: l.sel } : { kind: l.kind === 'combo' ? 'combo' : 'ready', id: l.id, qty: l.qty })
   };
+  const lines = state.cart.slice();
   btn.disabled = true; btn.textContent = 'بنبعت…';
   try {
     const r = await api('/api/order', { method: 'POST', body: JSON.stringify(payload) });
@@ -361,10 +377,13 @@ async function submitOrder() {
     }
     showOffline(false);
     $('#doneNo').textContent = '#' + r.body.order_no;
-    $('#doneMsg').textContent = 'طلب تجريبي — الإجمالي ' + money(r.body.total) +
-      (r.body.delivery ? ' شامل توصيل ' + money(r.body.delivery) : ' استلام من الفرع') +
-      '. مش هيتبعت للمطعم ومحدش هيتصل بيك.';
+    $('#doneItems').innerHTML = lines.map((l) =>
+      `<div><span>${esc(l.qty)}× ${esc(l.label)}</span><span>${money(l.price * l.qty)}</span></div>`).join('');
+    $('#doneTotal').textContent = money(r.body.total);
+    $('#doneMsg').textContent = (r.body.type === 'delivery' ? 'توصيل على ' + address : 'استلام من الفرع') +
+      ' · ' + name + ' · ' + phone + '. الطلب وصل لوحة المطعم والمطعم هيتواصل معاك لتأكيد الوقت.';
     state.cart = [];
+    state.sel = {};
     paintCart();
     closeSheet('checkSheet');
     openSheet('doneSheet');
@@ -373,7 +392,7 @@ async function submitOrder() {
     err.textContent = 'السيرفر مش بيرد. جرّب تاني.';
     err.hidden = false;
   } finally {
-    btn.disabled = false; btn.textContent = 'اعمل طلب تجربة';
+    btn.disabled = false; btn.textContent = 'أكد الطلب';
   }
 }
 
@@ -402,13 +421,13 @@ function paintOrders() {
   list.innerHTML = '';
   const names = { new: 'جديد', doing: 'بيتحضر', done: 'خلص', cancel: 'ملغي' };
   for (const o of state.orders) {
-    const lines = (o.items || []).map((i) => `<div><span>${i.qty}× ${i.label}</span><span>${money(i.price * i.qty)}</span></div>`).join('');
+    const lines = (o.items || []).map((i) => `<div><span>${esc(i.qty)}× ${esc(i.label)}</span><span>${money(i.price * i.qty)}</span></div>`).join('');
     const node = el(`<div class="ocard">
-      <div class="ohead"><b>#${o.order_no} · ${o.name}</b><small class="st-${o.status}">${names[o.status] || o.status}</small></div>
-      <div class="ometa">${fmtTime(o.created_at)} · ${o.type === 'delivery' ? 'توصيل' : 'استلام'} · ${o.phone}</div>
-      ${o.address ? `<div class="ometa">${o.address}</div>` : ''}
+      <div class="ohead"><b>#${esc(o.order_no)} · ${esc(o.name)}</b><small class="st-${o.status}">${names[o.status] || o.status}</small></div>
+      <div class="ometa">${fmtTime(o.created_at)} · ${o.type === 'delivery' ? 'توصيل' : 'استلام'} · ${esc(o.phone)}</div>
+      ${o.address ? `<div class="ometa">${esc(o.address)}</div>` : ''}
       <div class="olines">${lines}</div>
-      ${o.notes ? `<div class="ometa">ملاحظات: ${o.notes}</div>` : ''}
+      ${o.notes ? `<div class="ometa">ملاحظات: ${esc(o.notes)}</div>` : ''}
       <div class="ohead"><small>${o.delivery ? 'توصيل ' + money(o.delivery) : 'بدون توصيل'}</small><b>${money(o.total)}</b></div>
       <div class="ostat">
         ${['new', 'doing', 'done', 'cancel'].map((s) => `<button data-oid="${o.id}" data-st="${s}" class="${o.status === s ? 'on' : ''}">${names[s]}</button>`).join('')}
@@ -708,4 +727,21 @@ boot();
 
   const t = setInterval(() => { if (document.querySelector('#groups')) { addHint(); clearInterval(t); } }, 400);
   setTimeout(addHint, 1500);
+})();
+
+/* ------------------------------------------------------------ builder photo stack */
+(function photoStackScript() {
+  const stage = document.querySelector('.stage');
+  const groups = document.getElementById('groups');
+  const stack = document.getElementById('photoStack');
+  if (!stage || !groups || !stack) return;
+  function paint() {
+    const on = Array.prototype.slice.call(groups.querySelectorAll('.ing.on'));
+    const shots = on.map((b) => { const im = b.querySelector('img.ingph'); return im ? im.getAttribute('src') : null; }).filter(Boolean);
+    stack.innerHTML = shots.map((src) => '<div class="pLayer"><img src="' + src + '" alt="" loading="lazy"></div>').join('');
+    stage.classList.toggle('built', on.length > 0);
+    stage.classList.toggle('photostack', shots.length > 0);
+  }
+  groups.addEventListener('click', () => setTimeout(paint, 30));
+  paint();
 })();

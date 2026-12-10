@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الشيخ — الطلبات</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Noto+Kufi+Arabic:wght@700;900&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=13">
+<style>
+  body{padding-bottom:40px}
+  .awrap{max-width:720px;margin:0 auto;padding:0 14px}
+  .ahero{display:flex;align-items:center;gap:14px;padding:18px 0 6px}
+  .ahero img{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid rgba(243,184,17,.5);background:#000;flex:0 0 74px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  .ahero h1{font-family:var(--head);font-size:20px;font-weight:900;margin:0}
+  .ahero p{font-size:12px;color:var(--muted);margin:2px 0 0}
+  .acard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+  .astats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 0}
+  .astat{flex:1 1 90px;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:10px 12px}
+  .astat b{display:block;font-family:var(--display);font-size:20px;color:var(--mustard);letter-spacing:.5px}
+  .astat span{font-size:11px;color:var(--dim)}
+  .ofilters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+  .ofilters button{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .ofilters button.on{background:var(--mustard);color:#111;border-color:var(--mustard);font-weight:700}
+  .ocard{margin:10px 0}
+  .ocard .ohead b{font-family:var(--head);font-size:14px}
+  .ophone{color:var(--mustard);text-decoration:none}
+  .aempty{text-align:center;color:var(--dim);padding:28px 10px;font-size:13px}
+  .refreshbtn{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
+  .live i{width:7px;height:7px;border-radius:50%;background:#3fbf5f;display:inline-block;animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <img class="mark" src="/sheikh-512.webp" alt="الشيخ" width="30" height="30">
+    <span class="brandtxt"><b>EL SHEIKH</b><i>لوحة الطلبات</i></span>
+  </div>
+  <div class="topright">
+    <button class="refreshbtn" id="aLogout" hidden>خروج</button>
+  </div>
+</div>
+
+<div class="awrap">
+  <div class="ahero">
+    <img src="/sheikh-512.webp" alt="الشيخ">
+    <div>
+      <h1>طلبات المطعم</h1>
+      <p id="aSub">كل طلب جديد بيظهر هنا لوحده</p>
+    </div>
+  </div>
+
+  <div class="acard" id="aLogin">
+    <p class="muted" style="margin-bottom:10px">دي لوحة صاحب المطعم. اكتب كود الشيخ عشان تشوف الطلبات.</p>
+    <label class="fld"><span>كود الشيخ</span><input id="aCode" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" placeholder="• • • •"></label>
+    <p class="err" id="aErr" hidden></p>
+    <button class="primary wide" id="aLoginBtn">دخول</button>
+  </div>
+
+  <div id="aPanel" hidden>
+    <div class="acard">
+      <div class="astats">
+        <div class="astat"><b id="sToday">0</b><span>طلبات النهاردة</span></div>
+        <div class="astat"><b id="sMoney">0</b><span>إجمالي النهاردة</span></div>
+        <div class="astat"><b id="sNew">0</b><span>جديد</span></div>
+      </div>
+      <div class="ofilters" id="aFilters">
+        <button class="on" data-f="all">الكل</button>
+        <button data-f="new">جديد</button>
+        <button data-f="doing">بيتحضر</button>
+        <button data-f="done">خلص</button>
+        <button data-f="cancel">ملغي</button>
+      </div>
+    </div>
+    <div id="aOrders"></div>
+    <p class="live" style="justify-content:center;margin:14px 0"><i></i> بيتحدّث لوحده كل ١٥ ثانية</p>
+  </div>
+</div>
+<script src="/admin.js?v=1" defer></script>
+</body>
+</html>

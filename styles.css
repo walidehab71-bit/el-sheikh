@@ -411,3 +411,12 @@ main{padding:0 16px}
 .combo .cthumbs{display:none}
 .combo small{min-height:0}
 @media (prefers-reduced-motion:reduce){.pLayer{animation:none!important}}
+
+/* ---------- mascot mark ---------- */
+img.mark{border-radius:50%;object-fit:cover;object-position:50% 18%;background:#000;border:1px solid rgba(243,184,17,.4)}
+/* ---------- checkout confirm step ---------- */
+#checkSheet .olines{background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:10px 12px;margin:2px 0 14px}
+#checkSheet .fld span{font-weight:700;color:var(--muted)}
+.donebox{background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:12px 14px;margin:10px 0 12px;text-align:right}
+.donebox .olines{margin:0 0 8px}
+.donebox .rowline{border-top:1px solid var(--line2);padding-top:8px}

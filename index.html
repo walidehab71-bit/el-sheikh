@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700&family=Noto+Kufi+Arabic:wght@700;900&display=swap">
-<link rel="stylesheet" href="/styles.css?v=12">
+<link rel="stylesheet" href="/styles.css?v=13">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
@@ -32,11 +32,11 @@
 
 <header class="topbar">
   <div class="brand" id="brandMark">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sheikh"/></svg>
+    <img class="mark" src="/sheikh-256.webp" alt="الشيخ" width="30" height="30">
     <span class="brandtxt"><b>EL SHEIKH</b><i>الشيخ</i></span>
   </div>
   <div class="topright">
-    <span class="demochip">طلب تجربة</span>
+    <span class="demochip">منيو تجربة</span>
     <button class="cartbtn" id="cartBtn" aria-label="السلة">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h13l-1.4 8.2a2 2 0 0 1-2 1.6H9.3a2 2 0 0 1-2-1.7L6 4H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
       <span id="cartCount" class="badge" hidden>0</span>
@@ -112,10 +112,10 @@
 
   <footer class="foot">
     <div class="footline">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sheikh"/></svg>
+      <img class="mark" src="/sheikh-256.webp" alt="الشيخ" width="30" height="30">
       <b>EL SHEIKH</b>
     </div>
-    <p>الموقع ده نسخة تجربة للمطعم — الأسماء والأسعار مؤقتة، والطلب مش بيوصل للمطعم ومحدش بيتصل بيك.</p>
+    <p>المنيو والأسعار في الموقع ده لسه تجربة لحد ما المطعم يبعت منيوه الحقيقي. الطلبات بتتسجل في لوحة المطعم ومفيش دفع أونلاين.</p>
     <p class="credit">صورة البرجر من Pexels — متاحة للاستخدام التجاري. مكانها صور المطعم نفسه.</p>
     <div class="bigmark" aria-hidden="true">EL SHEIKH</div>
   </footer>
@@ -140,19 +140,24 @@
 <!-- checkout sheet -->
 <div class="sheetwrap" id="checkSheet" hidden>
   <div class="sheet">
-    <div class="sheethead"><h2>طلب تجربة</h2><button class="x" data-close="checkSheet" aria-label="قفل">×</button></div>
+    <div class="sheethead"><h2>تأكيد الطلب</h2><button class="x" data-close="checkSheet" aria-label="قفل">×</button></div>
     <div class="seg" id="typeSeg">
       <button class="on" data-type="delivery">توصيل</button>
       <button data-type="pickup">استلام من الفرع</button>
     </div>
-    <div class="demoNote">
-      <b>ده طلب تجربة — مش طلب حقيقي</b>
-      <span>مش بناخد اسمك ولا رقمك ولا عنوانك، ومفيش دفع أونلاين، والطلب مش هيوصل للمطعم ومحدش هيتصل بيك. المنيو والأسعار تجربة لحد ما المطعم يبعت منيوه الحقيقي.</span>
-    </div>
+    <div class="olines" id="checkLines"></div>
+    <label class="fld"><span>الاسم</span><input id="coName" autocomplete="name" maxlength="60" placeholder="اسمك"></label>
+    <label class="fld"><span>الموبايل</span><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx"></label>
+    <label class="fld" id="coAddrWrap"><span>العنوان</span><input id="coAddr" autocomplete="street-address" maxlength="200" placeholder="الشارع، العمارة، الدور، علامة مميزة"></label>
+    <label class="fld"><span>ملاحظات (اختياري)</span><input id="coNotes" maxlength="200" placeholder="مثلاً: من غير بصل"></label>
     <div class="rowline"><span>التوصيل</span><b id="delFee">15 ج.م</b></div>
     <div class="rowline big"><span>الإجمالي</span><b id="checkTotal">0 ج.م</b></div>
+    <div class="demoNote">
+      <b>المنيو لسه منيو تجربة</b>
+      <span>الطلب بيتسجل في لوحة المطعم ببياناتك، لكن الأصناف والأسعار مؤقتة لحد ما المطعم يبعت منيوه الحقيقي. مفيش دفع أونلاين — الدفع عند الاستلام.</span>
+    </div>
     <p class="err" id="checkErr" hidden></p>
-    <button class="primary wide" id="submitOrder">اعمل طلب تجربة</button>
+    <button class="primary wide" id="submitOrder">أكد الطلب</button>
   </div>
 </div>
 
@@ -160,10 +165,14 @@
 <div class="sheetwrap" id="doneSheet" hidden>
   <div class="sheet center">
     <div class="tick">✓</div>
-    <h2>تم تسجيل طلب تجربة</h2>
+    <h2>وصل طلبك للشيخ</h2>
     <p class="orderno">طلب رقم <b id="doneNo">—</b></p>
-    <p class="muted" id="doneMsg">ده طلب تجريبي — مش هيتبعت للمطعم ومحدش هيتصل بيك.</p>
-    <p class="demoLine">الاسم والموبايل والعنوان مش بيتسجّلوا في النسخة دي.</p>
+    <div class="donebox">
+      <div class="olines" id="doneItems"></div>
+      <div class="rowline big"><span>الإجمالي</span><b id="doneTotal">—</b></div>
+    </div>
+    <p class="muted" id="doneMsg"></p>
+    <p class="demoLine">المنيو لسه منيو تجربة — الأصناف والأسعار هتتغير لما المطعم يبعت منيوه الحقيقي.</p>
     <button class="primary wide" id="doneOk">تمام</button>
   </div>
 </div>
@@ -194,22 +203,6 @@
 
 <div class="offline" id="offline" hidden>مش متصل بالسيرفر — جرّب تاني بعد شوية</div>
 
-<script>
-(function(){
-  var stage = document.querySelector('.stage');
-  var groups = document.getElementById('groups');
-  var stack = document.getElementById('photoStack');
-  function paint(){
-    var on = Array.prototype.slice.call(groups.querySelectorAll('.ing.on'));
-    var shots = on.map(function(b){ var im = b.querySelector('img.ingph'); return im ? im.getAttribute('src') : null; }).filter(Boolean);
-    stack.innerHTML = shots.map(function(src){ return '<div class="pLayer"><img src="' + src + '" alt="" loading="lazy"></div>'; }).join('');
-    stage.classList.toggle('built', on.length > 0);
-    stage.classList.toggle('photostack', shots.length > 0);
-  }
-  groups.addEventListener('click', function(){ setTimeout(paint, 30); });
-  paint();
-})();
-</script>
-<script src="/app.js?v=12" defer></script>
+<script src="/app.js?v=13" defer></script>
 </body>
 </html>
