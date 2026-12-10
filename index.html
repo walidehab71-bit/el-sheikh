@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700&family=Noto+Kufi+Arabic:wght@700;900&display=swap">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="stylesheet" href="/styles.css?v=10">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
@@ -63,7 +63,8 @@
         <span class="step">01 — ابني ساندوتشك</span>
         <p class="stagehint" id="stageHint">ابدأ بالعيش والحشو</p>
       </div>
-      <img class="heroShot" src="https://images.pexels.com/photos/18713429/pexels-photo-18713429.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="برجر" width="1200" height="800" fetchpriority="high" decoding="async">
+      <div id="photoStack" class="photoStack" aria-hidden="true"></div>
+      <img class="heroShot" src="/hero.jpg" alt="برجر" width="1200" height="800" fetchpriority="high" decoding="async">
       <svg class="scene" viewBox="0 0 340 250" aria-hidden="true">
         <defs>
           <filter id="soft" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="4.5"/></filter>
@@ -197,11 +198,18 @@
 (function(){
   var stage = document.querySelector('.stage');
   var groups = document.getElementById('groups');
-  function sync(){ stage.classList.toggle('built', !!groups.querySelector('.ing.on')); }
-  if (groups) groups.addEventListener('click', function(){ setTimeout(sync, 30); });
-  sync();
+  var stack = document.getElementById('photoStack');
+  function paint(){
+    var on = Array.prototype.slice.call(groups.querySelectorAll('.ing.on'));
+    var shots = on.map(function(b){ var im = b.querySelector('img.ingph'); return im ? im.getAttribute('src') : null; }).filter(Boolean);
+    stack.innerHTML = shots.map(function(src){ return '<div class="pLayer"><img src="' + src + '" alt="" loading="lazy"></div>'; }).join('');
+    stage.classList.toggle('built', on.length > 0);
+    stage.classList.toggle('photostack', shots.length > 0);
+  }
+  groups.addEventListener('click', function(){ setTimeout(paint, 30); });
+  paint();
 })();
 </script>
-<script src="/app.js?v=9" defer></script>
+<script src="/app.js?v=10" defer></script>
 </body>
 </html>
