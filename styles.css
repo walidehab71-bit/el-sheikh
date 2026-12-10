@@ -388,3 +388,25 @@ main{padding:0 16px}
   font-family:var(--display);font-size:11px;letter-spacing:1px;color:var(--mustard);opacity:.85;
 }
 .mcard .minfo b{font-size:16px;letter-spacing:-.2px}
+
+/* ---------- photographic builder preview ---------- */
+.stage .scene{display:none!important}
+.photoStack{display:none;position:relative;z-index:1;padding:14px 26px 26px}
+.stage.photostack .photoStack{display:flex;flex-direction:column-reverse;align-items:center}
+.stage.photostack .heroShot{display:none}
+.pLayer{
+  width:100%;height:40px;overflow:hidden;margin-top:-12px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 100% at 50% 50%,#000 58%,transparent 88%);
+  mask-image:radial-gradient(ellipse 62% 100% at 50% 50%,#000 58%,transparent 88%);
+  animation:layin .32s cubic-bezier(.2,.8,.3,1) both;
+}
+.pLayer:first-child{margin-top:0}
+.pLayer img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes layin{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+
+/* menu rows: type carries the row, no cartoon thumbnails */
+.mthumb{display:none}
+.mcard{padding-inline-start:38px}
+.combo .cthumbs{display:none}
+.combo small{min-height:0}
+@media (prefers-reduced-motion:reduce){.pLayer{animation:none!important}}
