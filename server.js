@@ -493,5 +493,14 @@ const server = http.createServer(async (req, res) => {
 
 (async () => {
   try { await store.init(); } catch (e) { console.error('store init failed', e.message); }
+  /* the ADMIN_CODE env var in the dashboard is the owner code: if it changed there,
+     re-seed the stored hash so the new code takes effect on deploy */
+  try {
+    const stored = await store.getAuthHash();
+    if (process.env.ADMIN_CODE && !verifyCode(process.env.ADMIN_CODE, stored)) {
+      await store.setAuthHash(hashCode(process.env.ADMIN_CODE));
+      console.log('owner code re-seeded from ADMIN_CODE');
+    }
+  } catch (e) { console.error('owner code seed failed', e.message); }
   server.listen(PORT, () => console.log('EL SHEIKH listening on ' + PORT + ' (' + (store instanceof PgStore ? 'postgres' : 'file store') + ')'));
 })();
