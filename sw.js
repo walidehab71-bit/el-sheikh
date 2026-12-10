@@ -1,5 +1,5 @@
-const CACHE = 'el-sheikh-v7';
-const SHELL = ['/', '/styles.css', '/app.js'];
+const CACHE = 'el-sheikh-v8';
+const SHELL = ['/', '/styles.css?v=8', '/app.js?v=8'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
