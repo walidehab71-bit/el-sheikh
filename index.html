@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#12100E">
+<meta name="theme-color" content="#070605">
 <meta name="description" content="الشيخ — ساندوتشات على أصولها. اطلب من المنيو أو ابني ساندوتشك بنفسك.">
 <title>الشيخ | EL SHEIKH</title>
-<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700&family=Noto+Kufi+Arabic:wght@700;900&display=swap">
+<link rel="stylesheet" href="/styles.css?v=8">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="sheikh" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="31" fill="#C0392B"/>
-    <rect x="15" y="50" width="34" height="8" rx="4" fill="#E8B04B"/>
+    <circle cx="32" cy="32" r="31" fill="#E23A1E"/>
+    <rect x="15" y="50" width="34" height="8" rx="4" fill="#F3B811"/>
     <rect x="13" y="44.5" width="38" height="6.5" rx="3.2" fill="#42251A"/>
-    <path d="M13 44.5h38l-4-3.4H17z" fill="#F2C14E"/>
+    <path d="M13 44.5h38l-4-3.4H17z" fill="#FFD34E"/>
     <path d="M14 41.6c0-6.6 8-11.6 18-11.6s18 5 18 11.6z" fill="#EDB569"/>
     <g fill="#FFF3D8"><circle cx="24" cy="35" r="1.5"/><circle cx="32" cy="32.6" r="1.6"/><circle cx="40" cy="35" r="1.5"/><circle cx="28" cy="39" r="1.3"/><circle cx="37" cy="39.4" r="1.3"/></g>
     <path d="M18.5 15.5c0-7 6-12.5 13.5-12.5S45.5 8.5 45.5 15.5z" fill="#F7E8CC"/>
-    <path d="M17 15h30a1.6 1.6 0 0 1 1.6 1.6v2.2A1.6 1.6 0 0 1 47 20.4H17a1.6 1.6 0 0 1-1.6-1.6v-2.2A1.6 1.6 0 0 1 17 15z" fill="#E8B04B"/>
+    <path d="M17 15h30a1.6 1.6 0 0 1 1.6 1.6v2.2A1.6 1.6 0 0 1 47 20.4H17a1.6 1.6 0 0 1-1.6-1.6v-2.2A1.6 1.6 0 0 1 17 15z" fill="#F3B811"/>
     <path d="M21.8 20.4h20.4v7.8c0 4.8-4.5 7.9-10.2 7.9s-10.2-3.1-10.2-7.9z" fill="#EEC79C"/>
     <g fill="#3B2A1E"><circle cx="27.2" cy="25.7" r="1.75"/><circle cx="36.8" cy="25.7" r="1.75"/></g>
     <path d="M24.8 29.9c2.5-2.3 4.7-2.3 7.2 0 2.5-2.3 4.7-2.3 7.2 0-1.9 2.7-4.3 3.8-7.2 3.8s-5.3-1.1-7.2-3.8z" fill="#3B2A1E"/>
@@ -32,84 +35,100 @@
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sheikh"/></svg>
     <span class="brandtxt"><b>EL SHEIKH</b><i>الشيخ</i></span>
   </div>
-  <button class="cartbtn" id="cartBtn" aria-label="السلة">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h13l-1.4 8.2a2 2 0 0 1-2 1.6H9.3a2 2 0 0 1-2-1.7L6 4H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
-    <span id="cartCount" class="badge" hidden>0</span>
-  </button>
+  <div class="topright">
+    <span class="demochip">طلب تجربة</span>
+    <button class="cartbtn" id="cartBtn" aria-label="السلة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h13l-1.4 8.2a2 2 0 0 1-2 1.6H9.3a2 2 0 0 1-2-1.7L6 4H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+      <span id="cartCount" class="badge" hidden>0</span>
+    </button>
+  </div>
 </header>
 
 <nav class="tabs" role="tablist">
-  <button class="tab on" data-view="build" role="tab">ابني ساندوتشك</button>
-  <button class="tab" data-view="menu" role="tab">المنيو</button>
+  <button class="tab on" data-view="build" role="tab"><span class="n">01</span>ابني ساندوتشك</button>
+  <button class="tab" data-view="menu" role="tab"><span class="n">02</span>المنيو</button>
 </nav>
 
 <main>
   <section id="view-build">
+    <div class="hero">
+      <p class="eyebrow"><span class="dot"></span>EL SHEIKH <em>·</em> ساندوتشات على أصوله</p>
+      <h1 class="h1">ساندوتش<br><span class="hl">على أصوله</span></h1>
+      <p class="sub">عيش طازة، حشو على الطلب، وصوص الشيخ. ابني ساندوتشك حتة حتة، أو اختار جاهز من المنيو.</p>
+    </div>
+
     <div class="stage">
+      <div class="watermark" aria-hidden="true">SHEIKH</div>
+      <div class="stagehead">
+        <span class="step">01 — ابني ساندوتشك</span>
+        <p class="stagehint" id="stageHint">ابدأ بالعيش والحشو</p>
+      </div>
       <svg class="scene" viewBox="0 0 340 250" aria-hidden="true">
         <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FDF3DC"/><stop offset="1" stop-color="#EED9B2"/>
-          </linearGradient>
-          <radialGradient id="glow" cx=".5" cy=".45" r=".6">
-            <stop offset="0" stop-color="#FFFDF5" stop-opacity=".95"/><stop offset="1" stop-color="#FFFDF5" stop-opacity="0"/>
-          </radialGradient>
           <filter id="soft" x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="4.5"/></filter>
         </defs>
-        <rect width="340" height="250" rx="20" fill="url(#bg)"/>
-        <rect width="340" height="250" rx="20" fill="url(#glow)"/>
 
         <!-- branded box, back right -->
         <g transform="translate(238,78) rotate(8) scale(.94)">
-          <rect width="98" height="64" rx="7" fill="#F8E9C9" stroke="#DCC59B"/>
-          <rect width="98" height="17" rx="7" fill="#C0392B"/>
-          <rect y="10" width="98" height="7" fill="#C0392B"/>
-          <text x="57" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C0392B" letter-spacing="1" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="57" y="56" text-anchor="middle" font-size="6.2" fill="#A8845A" font-family="system-ui,sans-serif">الشيخ</text>
+          <rect width="98" height="64" rx="7" fill="#F6E7C6" stroke="#7A6437"/>
+          <rect width="98" height="17" rx="7" fill="#E23A1E"/>
+          <rect y="10" width="98" height="7" fill="#E23A1E"/>
+          <text x="57" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#E23A1E" letter-spacing="1" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <text x="57" y="56" text-anchor="middle" font-size="6.2" fill="#8A7245" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
 
         <!-- branded ketchup -->
         <g transform="translate(20,96) scale(.96)">
           <rect x="12" y="0" width="11" height="8" rx="2" fill="#8E2B1C"/>
-          <path d="M8 8h19v7q10 5 10 19v50a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V34q0-14 10-19z" fill="#C0392B"/>
+          <path d="M8 8h19v7q10 5 10 19v50a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V34q0-14 10-19z" fill="#E23A1E"/>
           <rect x="5" y="36" width="25" height="36" rx="3" fill="#FFF7E8"/>
-          <text transform="translate(17.5,64) rotate(-90)" text-anchor="middle" font-size="5.7" font-weight="800" fill="#C0392B" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <text transform="translate(17.5,64) rotate(-90)" text-anchor="middle" font-size="5.7" font-weight="800" fill="#E23A1E" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
           <path d="M9 80h17" stroke="#8E2B1C" stroke-width="1.6" stroke-linecap="round"/>
         </g>
 
         <!-- branded mustard -->
         <g transform="translate(62,108) scale(.92)">
           <rect x="11" y="0" width="10" height="8" rx="2" fill="#8A6A1F"/>
-          <path d="M7 8h18v7q9 5 9 19v43a6 6 0 0 1-6 6H4a6 6 0 0 1-6-6V34q0-14 9-19z" fill="#E8B04B"/>
-          <rect x="4" y="34" width="24" height="34" rx="3" fill="#FFF7E8"/>
-          <text transform="translate(16,51) rotate(-90)" text-anchor="middle" font-size="5.4" font-weight="800" fill="#8A6A1F" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <path d="M7 8h18v7q9 5 9 19v43a6 6 0 0 1-6 6H4a6 6 0 0 1-6-6V34q0-14 9-19z" fill="#F3B811"/>
+          <rect x="4" y="34" width="24" height="34" rx="3" fill="#2A2114"/>
+          <text transform="translate(16,51) rotate(-90)" text-anchor="middle" font-size="5.4" font-weight="800" fill="#F3B811" letter-spacing=".25" font-family="system-ui,sans-serif">EL SHEIKH</text>
         </g>
 
         <!-- contact shadow -->
-        <ellipse cx="170" cy="210" rx="76" ry="10" fill="#8A5A16" opacity=".18" filter="url(#soft)"/>
+        <ellipse cx="170" cy="212" rx="80" ry="11" fill="#000" opacity=".55" filter="url(#soft)"/>
         <!-- live sandwich -->
         <g id="stack" transform="translate(170 166) scale(1.13) translate(-170 -178)"></g>
 
         <!-- branded cup, front right -->
         <g transform="translate(268,150)">
-          <path d="M3 0h42l-6 60h-30z" fill="#FFFBF0" stroke="#E7D6B3"/>
-          <rect x="1" y="-2" width="46" height="9" rx="3.5" fill="#C0392B"/>
-          <text x="24" y="38" text-anchor="middle" font-size="6.2" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="24" y="46" text-anchor="middle" font-size="4.6" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
+          <path d="M3 0h42l-6 60h-30z" fill="#F6E7C6" stroke="#7A6437"/>
+          <rect x="1" y="-2" width="46" height="9" rx="3.5" fill="#E23A1E"/>
+          <text x="24" y="38" text-anchor="middle" font-size="6.2" font-weight="800" fill="#E23A1E" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <text x="24" y="46" text-anchor="middle" font-size="4.6" fill="#8A7245" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
 
         <!-- branded napkin, front left -->
         <g transform="translate(14,204) rotate(-8) scale(.94)">
-          <rect width="64" height="40" rx="5" fill="#FFFDF7" stroke="#E7D6B3"/>
-          <rect x="5" y="5" width="54" height="30" rx="3" fill="none" stroke="#C0392B" stroke-width="1"/>
-          <text x="32" y="32" text-anchor="middle" font-size="7" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text>
-          <text x="32" y="39" text-anchor="middle" font-size="4.4" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text>
+          <rect width="64" height="40" rx="5" fill="#F8EFD9" stroke="#7A6437"/>
+          <rect x="5" y="5" width="54" height="30" rx="3" fill="none" stroke="#E23A1E" stroke-width="1"/>
+          <text x="32" y="32" text-anchor="middle" font-size="7" font-weight="800" fill="#E23A1E" font-family="system-ui,sans-serif">EL SHEIKH</text>
+          <text x="32" y="39" text-anchor="middle" font-size="4.4" fill="#8A7245" font-family="system-ui,sans-serif">الشيخ</text>
         </g>
       </svg>
-      <div class="pricepill"><span id="livePrice">0</span><i>ج.م</i></div>
-      <p class="stagehint" id="stageHint">ابدأ بالعيش والحشو</p>
+      <div class="pricepill"><i>السعر</i><span id="livePrice">0</span><u>ج.م</u></div>
     </div>
+
+    <p class="scrollhint"><span>انزل تحت واختار الحشو</span><i></i></p>
+
     <div id="groups" class="groups"></div>
+
+    <div class="band" aria-hidden="true">
+      <div class="bandtrack">
+        <span>الشيخ · ساندوتشات على أصوله · EL SHEIKH · عيش طازة · حشو على الطلب · </span>
+        <span>الشيخ · ساندوتشات على أصوله · EL SHEIKH · عيش طازة · حشو على الطلب · </span>
+      </div>
+    </div>
+
     <div class="combowrap">
       <div class="grphead"><h3>أحسن مع بعض</h3><span>ضيفهم بضغطة</span></div>
       <div id="combos" class="combos"></div>
@@ -117,19 +136,32 @@
   </section>
 
   <section id="view-menu" hidden>
+    <div class="hero tight">
+      <p class="eyebrow"><span class="dot"></span>EL SHEIKH <em>·</em> المنيو</p>
+      <h1 class="h1">المنيو<br><span class="hl">كله</span></h1>
+    </div>
     <p class="lede">منيو تجريبي للتجربة — لما تبعت المنيو الحقيقي بيتبدّل زي ما هو.</p>
     <div id="menuList" class="menu"></div>
     <div class="pack">
       <h3>كل حاجة عليها اسم الشيخ</h3>
       <p class="muted">الكيس، الكوباية، المنديل، الكاتشب والعلبة — العلامة على كل حاجة بتطلع مع الطلب.</p>
       <div class="packrow">
-        <svg viewBox="0 0 90 90" class="packitem"><rect x="12" y="26" width="66" height="50" rx="6" fill="#F8E9C9" stroke="#DCC59B"/><rect x="12" y="26" width="66" height="12" rx="6" fill="#C0392B"/><rect x="12" y="33" width="66" height="5" fill="#C0392B"/><text x="45" y="58" text-anchor="middle" font-size="9" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text><text x="45" y="68" text-anchor="middle" font-size="6" fill="#A8845A" font-family="system-ui,sans-serif">الشيخ</text></svg>
-        <svg viewBox="0 0 90 90" class="packitem"><path d="M30 24h30l-5 52H35z" fill="#FFFBF0" stroke="#E7D6B3"/><rect x="28" y="22" width="34" height="8" rx="3" fill="#C0392B"/><text x="45" y="52" text-anchor="middle" font-size="7" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text><text x="45" y="62" text-anchor="middle" font-size="5" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text></svg>
-        <svg viewBox="0 0 90 90" class="packitem"><rect x="14" y="30" width="62" height="40" rx="4" fill="#FFFDF7" stroke="#E7D6B3"/><rect x="20" y="36" width="50" height="28" rx="2" fill="none" stroke="#C0392B"/><text x="45" y="52" text-anchor="middle" font-size="8" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text><text x="45" y="61" text-anchor="middle" font-size="5" fill="#B08A54" font-family="system-ui,sans-serif">الشيخ</text></svg>
-        <svg viewBox="0 0 90 90" class="packitem"><rect x="37" y="14" width="14" height="8" rx="2" fill="#8E2B1C"/><path d="M33 22h22v6q9 5 9 18v26a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V46q0-13 9-18z" fill="#C0392B"/><rect x="28" y="42" width="32" height="26" rx="3" fill="#FFF7E8"/><text x="44" y="58" text-anchor="middle" font-size="6.4" font-weight="800" fill="#C0392B" font-family="system-ui,sans-serif">EL SHEIKH</text></svg>
+        <svg viewBox="0 0 90 90" class="packitem"><rect x="12" y="26" width="66" height="50" rx="6" fill="#F6E7C6" stroke="#7A6437"/><rect x="12" y="26" width="66" height="12" rx="6" fill="#E23A1E"/><rect x="12" y="33" width="66" height="5" fill="#E23A1E"/><text x="45" y="58" text-anchor="middle" font-size="9" font-weight="800" fill="#E23A1E" font-family="system-ui,sans-serif">EL SHEIKH</text><text x="45" y="68" text-anchor="middle" font-size="6" fill="#8A7245" font-family="system-ui,sans-serif">الشيخ</text></svg>
+        <svg viewBox="0 0 90 90" class="packitem"><path d="M30 24h30l-5 52H35z" fill="#F6E7C6" stroke="#7A6437"/><rect x="28" y="22" width="34" height="8" rx="3" fill="#E23A1E"/><text x="45" y="52" text-anchor="middle" font-size="7" font-weight="800" fill="#E23A1E" font-family="system-ui,sans-serif">EL SHEIKH</text><text x="45" y="62" text-anchor="middle" font-size="5" fill="#8A7245" font-family="system-ui,sans-serif">الشيخ</text></svg>
+        <svg viewBox="0 0 90 90" class="packitem"><rect x="14" y="30" width="62" height="40" rx="4" fill="#F8EFD9" stroke="#7A6437"/><rect x="20" y="36" width="50" height="28" rx="2" fill="none" stroke="#E23A1E"/><text x="45" y="52" text-anchor="middle" font-size="8" font-weight="800" fill="#E23A1E" font-family="system-ui,sans-serif">EL SHEIKH</text><text x="45" y="61" text-anchor="middle" font-size="5" fill="#8A7245" font-family="system-ui,sans-serif">الشيخ</text></svg>
+        <svg viewBox="0 0 90 90" class="packitem"><rect x="37" y="14" width="14" height="8" rx="2" fill="#8E2B1C"/><path d="M33 22h22v6q9 5 9 18v26a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V46q0-13 9-18z" fill="#E23A1E"/><rect x="28" y="42" width="32" height="26" rx="3" fill="#FFF7E8"/><text x="44" y="58" text-anchor="middle" font-size="6.4" font-weight="800" fill="#E23A1E" font-family="system-ui,sans-serif">EL SHEIKH</text></svg>
       </div>
     </div>
   </section>
+
+  <footer class="foot">
+    <div class="footline">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sheikh"/></svg>
+      <b>EL SHEIKH</b>
+    </div>
+    <p>الموقع ده نسخة تجربة للمطعم — الأسماء والأسعار مؤقتة، والطلب مش بيوصل للمطعم ومحدش بيتصل بيك.</p>
+    <div class="bigmark" aria-hidden="true">EL SHEIKH</div>
+  </footer>
 </main>
 
 <div class="bottombar" id="bottombar">
@@ -205,6 +237,6 @@
 
 <div class="offline" id="offline" hidden>مش متصل بالسيرفر — جرّب تاني بعد شوية</div>
 
-<script src="/app.js" defer></script>
+<script src="/app.js?v=8" defer></script>
 </body>
 </html>
