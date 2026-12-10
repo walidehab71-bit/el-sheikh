@@ -391,15 +391,16 @@ main{padding:0 16px}
 
 /* ---------- photographic builder preview ---------- */
 .stage .scene{display:none!important}
-.photoStack{display:none;position:relative;z-index:1;padding:16px 20px 28px;min-height:270px;justify-content:flex-end}
-.stage.photostack .photoStack{display:flex;flex-direction:column-reverse;align-items:center}
+.photoStack{display:none;position:relative;z-index:1;min-height:300px;padding:22px 0 26px}
+.stage.photostack .photoStack{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center}
 .stage.photostack .heroShot{display:none}
 .pLayer{
-  width:100%;height:62px;overflow:hidden;margin-top:-10px;
-  -webkit-mask-image:radial-gradient(ellipse 62% 100% at 50% 50%,#000 58%,transparent 88%);
-  mask-image:radial-gradient(ellipse 62% 100% at 50% 50%,#000 58%,transparent 88%);
-  animation:layin .32s cubic-bezier(.2,.8,.3,1) both;
+  width:60%;height:34px;overflow:hidden;border-radius:9px;margin-top:-5px;
+  background:#14110d;box-shadow:0 8px 18px -6px rgba(0,0,0,.75), 0 1px 0 rgba(255,255,255,.06) inset;
+  animation:layin .3s cubic-bezier(.2,.8,.3,1) both;
 }
+.pLayer:nth-child(2n){width:57%}
+.pLayer:nth-child(3n){width:63%}
 .pLayer:first-child{margin-top:0}
 .pLayer img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes layin{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
